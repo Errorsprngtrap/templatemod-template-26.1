@@ -1,10 +1,13 @@
 package com.template.templatemod.tags;
 
 import com.template.templatemod.TemplateMod;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -30,6 +33,14 @@ public class ModTags {
         //that shit create the tags
         private static TagKey<Block> createTag(String name){
             return BlockTags.create(Identifier.fromNamespaceAndPath(TemplateMod.MOD_ID,name));
+        }
+    }
+
+    public static class Damages {
+        public static final TagKey<DamageType> TESTING = createTag("testing");
+
+        private static TagKey<DamageType> createTag(String name) {
+            return TagKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(TemplateMod.MOD_ID,name));
         }
     }
 

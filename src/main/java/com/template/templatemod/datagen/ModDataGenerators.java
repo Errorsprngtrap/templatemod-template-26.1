@@ -38,6 +38,7 @@ public class ModDataGenerators {
 
         generator.addProvider(true,new ModEntityTypeTagProvider(packoutput, lookupProvider));
 
+        generator.addProvider(true,new ModDamageTypeTagProvider(packoutput, lookupProvider));
 
 
 
