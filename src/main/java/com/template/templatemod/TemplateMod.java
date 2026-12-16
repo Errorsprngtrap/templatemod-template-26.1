@@ -7,6 +7,7 @@ import com.template.templatemod.creativetab.ModCreativeTabs;
 import com.template.templatemod.effect.ModEffects;
 import com.template.templatemod.entity.ModEntities;
 import com.template.templatemod.item.ModItems;
+import com.template.templatemod.loot.ModLootModifiers;
 import com.template.templatemod.menu.ModMenuTypes;
 import com.template.templatemod.particles.ModParticles;
 import com.template.templatemod.potion.ModPotion;
@@ -72,6 +73,8 @@ public class TemplateMod {
         ModDataComponentTypes.register(modEventBus);
 
         ModParticles.register(modEventBus);
+
+        ModLootModifiers.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 
