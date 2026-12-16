@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -20,13 +21,13 @@ public class AddItemStackModifier extends LootModifier {
 
     public static final MapCodec<AddItemStackModifier> CODEC = RecordCodecBuilder.mapCodec((instance) ->
             LootModifier.codecStart(instance).and(
-                    ItemStack.CODEC.fieldOf("stack").forGetter(inst -> inst.itemStack))
+                    ItemStackTemplate.CODEC.fieldOf("stack").forGetter(inst -> inst.itemStack))
                     .apply(instance,AddItemStackModifier::new)
     );
 
-    private final ItemStack itemStack;
+    private final ItemStackTemplate itemStack;
 
-    public AddItemStackModifier(LootItemCondition[] conditions, int priority,ItemStack itemStack) {
+    public AddItemStackModifier(LootItemCondition[] conditions, int priority,ItemStackTemplate itemStack) {
         super(conditions, priority);
         this.itemStack = itemStack;
     }
@@ -39,7 +40,7 @@ public class AddItemStackModifier extends LootModifier {
             }
         }
 
-        generatedLoot.add(itemStack);
+        generatedLoot.add(itemStack.create());
         return generatedLoot;
     }
 

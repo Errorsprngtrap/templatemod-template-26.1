@@ -8,6 +8,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
@@ -29,8 +30,9 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                 "test_loot_modifier_mob",
                 new AddItemStackModifier(new LootItemCondition[]{
                         new LootTableIdCondition.Builder(Identifier.withDefaultNamespace("entities/zombie")).build(),
-                        LootItemRandomChanceCondition.randomChance(0.5f).build()},
-                        new ItemStack(ModItems.TEST_AXE.get(),5))
+                        LootItemRandomChanceCondition.randomChance(250.5f).build()},
+                        1000,
+                        new ItemStackTemplate(ModItems.TEST_AXE.get(),5))
         );
     }
 }
