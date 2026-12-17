@@ -30,9 +30,18 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                 "test_loot_modifier_mob",
                 new AddItemStackModifier(new LootItemCondition[]{
                         new LootTableIdCondition.Builder(Identifier.withDefaultNamespace("entities/zombie")).build(),
-                        LootItemRandomChanceCondition.randomChance(250.5f).build()},
+                        LootItemRandomChanceCondition.randomChance(0.9f).build()},
                         1000,
-                        new ItemStackTemplate(ModItems.TEST_AXE.get(),5))
+                        new ItemStackTemplate(ModItems.TEST_AXE.get(),1))
+        );
+
+        add(
+                "test_loot_modifier_chest",
+                new AddItemStackModifier(new LootItemCondition[]{
+                        new LootTableIdCondition.Builder(Identifier.withDefaultNamespace("chests/jungle_temple")).build(),
+                        LootItemRandomChanceCondition.randomChance(0.9f).build()},
+                        1000,
+                        new ItemStackTemplate(ModItems.TEST_AXE.get(),1))
         );
     }
 }
